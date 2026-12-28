@@ -4,5 +4,6 @@ export const NAV = [
   { id: "projects", label: "Projects" },
   { id: "stack", label: "Stack" },
   { id: "education", label: "Education" },
+  { id: "achievements", label: "Achievements" },
   { id: "contact", label: "Contact" },
 ] as const;

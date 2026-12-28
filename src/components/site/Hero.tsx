@@ -20,7 +20,7 @@ const istClock = new Intl.DateTimeFormat("en-GB", {
   hour12: false,
 });
 
-const current = experience[0];
+const latest = experience[0];
 
 function StatusLine() {
   const now = useNow();
@@ -34,7 +34,7 @@ function StatusLine() {
         open to opportunities
       </span>
       <span aria-hidden>/</span>
-      <span>{profile.location}</span>
+      <span>{profile.location} · open to relocate</span>
       <span aria-hidden>/</span>
       <span className="tabular-nums">{istClock.format(now)} IST</span>
     </p>
@@ -78,20 +78,16 @@ function Intro() {
   return (
     <div>
       <p className="max-w-2xl text-balance text-2xl leading-[1.3] tracking-tight sm:text-[2rem]">
-        Backend-focused full stack engineer who owns features{" "}
-        <em className="font-serif text-[1.12em] italic">end to end</em> — from API and data design to CI/CD and
-        deployment.
+        {profile.role}
       </p>
       <p className="mt-5 max-w-xl text-pretty leading-relaxed text-muted-foreground">
-        Currently building NestJS services, BullMQ pipelines and AWS infrastructure for a HIPAA-compliant healthtech
-        platform. On the side: <span className="text-foreground">VendPilot</span>, inventory sync for small sellers
-        across Shopify, WooCommerce and Etsy.
+        {profile.summary}
       </p>
 
       <div className="mt-9 flex flex-wrap items-center gap-3">
         <a
           href={resumePdf}
-          download="Saran_M_Resume.pdf"
+          download="Saran_M_Full_Stack_AI_Engineer.pdf"
           onClick={() => log("GET", "/resume.pdf", 200)}
           className="group inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-transform hover:-translate-y-0.5"
         >
@@ -157,10 +153,10 @@ export function Hero() {
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 0.6 }}
           >
-            {current.title}
-            <br />@ {current.company}
+            {latest.title}
+            <br />{latest.period.end ? "Previously at" : "At"} {latest.company}
             <br />
-            <span className="text-foreground">since {current.previously?.period.start.slice(0, 4)}</span>
+            <span className="text-foreground">{latest.period.start} — {latest.period.end ?? "Present"}</span>
           </motion.p>
         </div>
 

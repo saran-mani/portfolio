@@ -18,7 +18,7 @@ function stintsUntil(now: Date): Stint[] {
       id: `${role.company}-${role.title}`,
       label: `${role.title} · ${role.company}`,
       start: monthStart(role.period.start),
-      end: role.period.end ? monthEnd(role.period.end) : now,
+      end: role.period.end ? new Date(Math.min(monthEnd(role.period.end).getTime(), now.getTime())) : now,
       current: !role.period.end,
     };
     if (!role.previously) return [main];
@@ -41,7 +41,7 @@ function CareerBar() {
   const [hovered, setHovered] = useState<string | null>(null);
 
   const from = stints[0].start.getTime();
-  const span = now.getTime() - from;
+  const span = Math.max(1, now.getTime() - from);
   const pos = (d: Date) => ((d.getTime() - from) / span) * 100;
 
   const years: number[] = [];
@@ -133,7 +133,8 @@ function RoleBlock({ role }: { role: Role }) {
 
 export function Experience() {
   const now = useNow(60_000);
-  const tenure = formatDuration(monthsBetween(monthStart(firstStart), now));
+  const latestEnd = new Date(Math.max(...stintsUntil(now).map((stint) => stint.end.getTime())));
+  const tenure = formatDuration(monthsBetween(monthStart(firstStart), latestEnd));
 
   return (
     <Section id="experience" title="Experience" api="experience" lede={<>{tenure} across two healthtech teams</>}>

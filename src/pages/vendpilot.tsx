@@ -1,11 +1,8 @@
 import { useState } from "react";
 import {
-  BarChart3,
   RefreshCw,
   Shield,
   Zap,
-  ArrowRight,
-  CheckCircle2,
   Layers,
   Menu,
   X,
@@ -32,30 +29,7 @@ const channels = [
     logo: "https://cdn.simpleicons.org/woocommerce/7F54B3",
     bg: "bg-purple-500/10",
   },
-  {
-    name: "Amazon",
-    description: "FBA and merchant-fulfilled inventory tracking.",
-    logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Amazon_icon.svg/1280px-Amazon_icon.svg.png",
-    bg: "bg-orange-500/10",
-  },
-  {
-    name: "BigCommerce",
-    description: "Enterprise-grade connection for large catalogs.",
-    logo: "https://cdn.simpleicons.org/bigcommerce/121118",
-    bg: "bg-blue-500/10",
-  },
-  {
-    name: "eBay",
-    description: "Prevent overselling across auction listings.",
-    logo: "https://cdn.simpleicons.org/ebay/E53238",
-    bg: "bg-red-500/10",
-  },
-  {
-    name: "Square POS",
-    description: "Connect physical store registers to online stock.",
-    logo: "https://cdn.simpleicons.org/square/3E4348",
-    bg: "bg-sky-500/10",
-  },
+
 ];
 
 const features = [
@@ -63,84 +37,44 @@ const features = [
     icon: RefreshCw,
     color: "text-sky-500",
     bg: "bg-sky-500/10",
-    title: "Real-Time Sync",
-    description:
-      "Every sale on any channel instantly updates stock across all platforms. No delays, no manual updates.",
-  },
-  {
-    icon: BarChart3,
-    color: "text-violet-500",
-    bg: "bg-violet-500/10",
-    title: "Unified Dashboard",
-    description:
-      "One place to manage products, orders, inventory, and sync rules across every sales channel.",
-  },
-  {
-    icon: Shield,
-    color: "text-emerald-500",
-    bg: "bg-emerald-500/10",
-    title: "Oversell Protection",
-    description:
-      "Smart buffer rules and conflict resolution stop you from selling stock you don't have.",
+    title: "Inventory Sync",
+    description: "Synchronize stock across Shopify, WooCommerce and Etsy.",
   },
   {
     icon: Layers,
     color: "text-amber-500",
     bg: "bg-amber-500/10",
-    title: "Product Matching",
-    description:
-      "Map your master catalog to channel-specific SKUs so everything stays in sync automatically.",
+    title: "Pluggable Adapters",
+    description: "Isolate channel-specific integrations behind a common adapter design.",
+  },
+  {
+    icon: Shield,
+    color: "text-emerald-500",
+    bg: "bg-emerald-500/10",
+    title: "Concurrent Stock Writes",
+    description: "Use Redis locks to prevent conflicting stock updates.",
   },
   {
     icon: Zap,
     color: "text-rose-500",
     bg: "bg-rose-500/10",
-    title: "Async Job Processing",
-    description:
-      "Powered by BullMQ for reliable background sync jobs that handle large catalogs without breaking a sweat.",
-  },
-  {
-    icon: BarChart3,
-    color: "text-indigo-500",
-    bg: "bg-indigo-500/10",
-    title: "Audit Trails",
-    description:
-      "Full sync history and activity logs so you always know what changed, when, and why.",
+    title: "Async Onboarding",
+    description: "Use BullMQ job flows to coordinate onboarding tasks.",
   },
 ];
 
 const howItWorks = [
-  {
-    step: "01",
-    title: "Connect your channels",
-    description:
-      "Link Shopify, WooCommerce, Amazon, Etsy and more via OAuth in seconds.",
-  },
-  {
-    step: "02",
-    title: "Match your products",
-    description:
-      "Map your master catalog to each platform's SKUs using our product matching engine.",
-  },
-  {
-    step: "03",
-    title: "Set your sync rules",
-    description:
-      "Define buffer quantities, conflict resolution, and sync frequency per channel.",
-  },
-  {
-    step: "04",
-    title: "Sell without limits",
-    description:
-      "Every order auto-updates inventory across all connected channels in real time.",
-  },
+  { step: "01", title: "Connect channels", description: "Connect Shopify, WooCommerce or Etsy." },
+  { step: "02", title: "Run onboarding", description: "Coordinate onboarding tasks through BullMQ job flows." },
+  { step: "03", title: "Route stock changes", description: "Use the appropriate adapter for each sales channel." },
+  { step: "04", title: "Synchronize safely", description: "Use Redis locks to prevent conflicting stock writes." },
 ];
 
 const stats = [
-  { value: "10+", label: "Sales channels supported" },
-  { value: "<1s", label: "Average sync latency" },
-  { value: "99.9%", label: "Uptime SLA" },
-  { value: "0", label: "Oversells guaranteed" },
+  { value: "3", label: "Sales channels" },
+  { value: "BullMQ", label: "Job flows" },
+  { value: "Redis", label: "Stock locks" },
+  { value: "Solo", label: "Independent project" },
 ];
 
 // ─── Component ────────────────────────────────────────────────────────────────
@@ -221,7 +155,7 @@ export default function VendpilotLanding() {
       <section className="flex flex-col items-center justify-center min-h-screen px-6 pt-24 pb-16 text-center max-w-screen-xl mx-auto">
         <div className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-sky-50 px-4 py-1.5 text-xs font-semibold text-sky-700 mb-8">
           <Zap className="h-3 w-3" />
-          Real-time multi-channel inventory sync
+          Multi-channel inventory sync SaaS
         </div>
 
         <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight leading-tight mb-6">
@@ -229,13 +163,11 @@ export default function VendpilotLanding() {
             Sync Your Inventory
           </span>
           <br />
-          Everywhere, Instantly
+          Across Sales Channels
         </h1>
 
         <p className="max-w-2xl text-lg md:text-xl text-neutral-500 mb-10 leading-relaxed">
-          The complete platform for e-commerce and retail sellers to
-          effortlessly synchronize inventory across all sales channels in real
-          time. Stop overselling. Start scaling.
+          An independently built SaaS for syncing stock across Shopify, WooCommerce and Etsy, using Next.js, NestJS, PostgreSQL, BullMQ and Redis.
         </p>
 
         {/* <div className="flex flex-col sm:flex-row items-center gap-4 mb-16">
@@ -268,11 +200,10 @@ export default function VendpilotLanding() {
         <div className="max-w-screen-xl mx-auto px-6 md:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4">
-              Everything you need to sell everywhere
+              Engineering behind the sync
             </h2>
             <p className="text-lg text-neutral-500 max-w-2xl mx-auto">
-              Vendpilot handles the complexity of multi-channel commerce so you
-              can focus on growing your business.
+              A pluggable adapter architecture with asynchronous onboarding and safe concurrent writes.
             </p>
           </div>
 
@@ -302,10 +233,10 @@ export default function VendpilotLanding() {
         <div className="max-w-screen-xl mx-auto px-6 md:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4">
-              Up and running in minutes
+              How the sync works
             </h2>
             <p className="text-lg text-neutral-500 max-w-xl mx-auto">
-              Four simple steps to get your entire inventory in sync.
+              Four stages in the inventory synchronization flow.
             </p>
           </div>
 
@@ -334,12 +265,10 @@ export default function VendpilotLanding() {
         <div className="max-w-screen-xl mx-auto px-6 md:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4">
-              Integrate with everything you sell on
+              Integrated sales channels
             </h2>
             <p className="text-lg text-neutral-500 max-w-2xl mx-auto">
-              Bring all your sales channels into one unified dashboard. Whether
-              you sell on marketplaces, your own site, or in-store — Vendpilot
-              syncs it all.
+              The three channels included in the project.
             </p>
           </div>
 
@@ -509,7 +438,7 @@ export default function VendpilotLanding() {
             <span className="font-bold text-base">Vendpilot</span>
           </div>
           <p className="text-sm text-neutral-400">
-            © 2026 Vendpilot Inc. All rights reserved.
+            © 2026 VendPilot · Independent project
           </p>
           <div className="flex gap-6">
             {["Privacy", "Terms", "Status"].map((link) => (
@@ -527,3 +456,4 @@ export default function VendpilotLanding() {
     </div>
   );
 }
+

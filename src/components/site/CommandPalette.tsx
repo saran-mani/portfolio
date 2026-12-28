@@ -78,7 +78,7 @@ export function CommandPalette() {
   const downloadResume = run(() => {
     const a = document.createElement("a");
     a.href = resumePdf;
-    a.download = "Saran_M_Resume.pdf";
+    a.download = "Saran_M_Full_Stack_AI_Engineer.pdf";
     a.click();
     log("GET", "/resume.pdf", 200);
   });
