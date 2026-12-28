@@ -1,3 +1,4 @@
+import { Achievements } from "@/components/site/Achievements";
 import { CommandPalette } from "@/components/site/CommandPalette";
 import { Contact } from "@/components/site/Contact";
 import { Education } from "@/components/site/Education";
@@ -25,6 +26,7 @@ const Index = () => (
       <Projects />
       <Stack />
       <Education />
+      <Achievements />
       <Contact />
     </main>
     <Footer />

@@ -59,7 +59,7 @@ function Lab() {
         </div>
       </div>
       <p className="mt-3 font-mono text-[11px] text-muted-foreground">
-        Simulated in your browser. Timings and counts are illustrative; the production system runs on BullMQ + Redis.
+        Simulated in your browser. Timings and counts are illustrative; the project uses BullMQ + Redis.
       </p>
     </div>
   );
@@ -68,7 +68,7 @@ function Lab() {
 export function Projects() {
   const project = projects[0];
   return (
-    <Section id="projects" title="Selected work" api="projects" lede="A side project, in progress.">
+    <Section id="projects" title="Selected work" api="projects" lede="Independent SaaS project.">
       <article>
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
           <div>

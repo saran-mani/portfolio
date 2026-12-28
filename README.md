@@ -1,11 +1,11 @@
 # saran.m: portfolio
 
-Personal site of **Saran M**, a backend-focused full stack engineer. It's built like an API:
+Personal site of **Saran M**, a Full-Stack AI Application Engineer. It's built like an API:
 
 - **Every section is an endpoint.** The left rail shows `GET /experience`, `GET /stack`, `POST /contact`…
   Flip the `ui | json` switch in the top bar and every section is replaced by its raw JSON response.
 - **It really is an API.** The build emits static JSON under `/api`, from the same data the page renders:
-  `/api/index.json`, `/api/resume.json` (everything), and `/api/{profile,experience,projects,stack,education,contact}.json`.
+  `/api/index.json`, `/api/resume.json` (everything), and `/api/{profile,experience,projects,stack,education,achievements,contact}.json`.
 - **Your request, traced.** The hero shows the visitor's real page-load waterfall (DNS → TLS → TTFB → DOM)
   from the browser's Navigation Timing API.
 - **Access log.** The pill in the bottom-right logs this visit as requests (scrolling into a section is a `GET`,
